@@ -382,12 +382,13 @@ body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(92, 54, 44, 0.5);
+  background: rgba(92, 54, 44, 0.55);
   backdrop-filter: blur(3px);
   display: none;
-  align-items: center;
+  /* flex-start + padding arriba/abajo evita que se corte el inicio o el botón */
+  align-items: flex-start;
   justify-content: center;
-  padding: 14px;
+  padding: 20px 14px 32px;
   z-index: 100;
   overflow-y: auto;
 }
@@ -402,8 +403,8 @@ body {
   border-radius: 18px 24px 16px 22px;
   max-width: 460px;
   width: 100%;
-  max-height: 86dvh;
-  overflow-y: auto;
+  /* Sin max-height que corte: toda la tarjeta se desplaza con el modal-overlay */
+  margin: auto 0;
   padding: 22px 18px;
   position: relative;
   text-align: center;
@@ -412,31 +413,13 @@ body {
 }
 
 @keyframes popIn {
-  from { transform: scale(0.88); opacity: 0; }
+  from { transform: scale(0.92); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
-}
-
-.letter-day-badge {
-  display: inline-block;
-  background: var(--terracotta);
-  color: var(--cream);
-  padding: 4px 14px;
-  border-radius: 20px;
-  font-size: 1rem;
-  margin-bottom: 8px;
-}
-
-.letter-title {
-  font-family: 'Caveat', cursive;
-  font-size: clamp(1.8rem, 6vw, 2.25rem);
-  line-height: 1.15;
-  color: var(--terracotta);
-  margin-bottom: 10px;
 }
 
 .letter-photo {
   width: 100%;
-  max-height: 200px;
+  max-height: 175px;
   object-fit: cover;
   border: 3px solid var(--terracotta);
   border-radius: 12px;
