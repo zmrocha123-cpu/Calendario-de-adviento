@@ -35,12 +35,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* flex-start evita que se corte arriba/abajo en celulares cuando hay mucho contenido */
   justify-content: flex-start;
   padding: 24px 14px 40px;
 }
 
-/* En pantallas grandes centramos verticalmente */
 @media (min-height: 760px) and (min-width: 700px) {
   body {
     justify-content: center;
@@ -90,7 +88,6 @@ body {
   transform: translateY(-4px) rotate(-1deg);
 }
 
-/* Techo de la casita */
 .roof {
   width: 0;
   height: 0;
@@ -127,7 +124,6 @@ body {
   text-overflow: ellipsis;
 }
 
-/* Etiqueta colgante */
 .gift-tag {
   position: absolute;
   top: 74px;
@@ -151,7 +147,6 @@ body {
   margin-bottom: 2px;
 }
 
-/* Cuerpo de la casita con cinta Gingham */
 .house-body {
   width: 256px;
   height: 225px;
@@ -167,7 +162,6 @@ body {
   box-shadow: 0 10px 0 var(--cream-shadow), 0 13px 0 var(--terracotta);
 }
 
-/* Línea central de las puertas */
 .house-body::before {
   content: "";
   position: absolute;
@@ -179,7 +173,6 @@ body {
   opacity: 0.5;
 }
 
-/* Cinta de cuadros rojos (Gingham) */
 .ribbon-horizontal {
   position: absolute;
   top: 42%;
@@ -196,7 +189,6 @@ body {
   z-index: 3;
 }
 
-/* Moño central */
 .bow {
   position: relative;
   z-index: 4;
@@ -266,7 +258,6 @@ body {
   color: var(--terracotta-dark);
 }
 
-/* Estructura interior de la casa abierta */
 .open-house-container {
   background: var(--cream);
   border: 3.5px solid var(--terracotta);
@@ -283,7 +274,6 @@ body {
   gap: 14px;
 }
 
-/* Diseño de cada ventanita dibujada a mano */
 .window-box {
   aspect-ratio: 1 / 1.08;
   background: #fff9f2;
@@ -300,12 +290,10 @@ body {
   user-select: none;
 }
 
-/* Ventanas impares con arco arriba */
 .window-box:nth-child(odd) {
   border-radius: 45% 45% 8px 8px / 28% 28% 8px 8px;
 }
 
-/* Cruz de la ventana */
 .window-box::before {
   content: "";
   position: absolute;
@@ -349,7 +337,6 @@ body {
   z-index: 2;
 }
 
-/* Estado cuando ya fue abierto */
 .window-box.opened {
   background: #fce4dc;
   border-style: dashed;
@@ -385,10 +372,9 @@ body {
   background: rgba(92, 54, 44, 0.55);
   backdrop-filter: blur(3px);
   display: none;
-  /* flex-start + padding arriba/abajo evita que se corte el inicio o el botón */
   align-items: flex-start;
   justify-content: center;
-  padding: 20px 14px 32px;
+  padding: 24px 14px 36px;
   z-index: 100;
   overflow-y: auto;
 }
@@ -403,8 +389,6 @@ body {
   border-radius: 18px 24px 16px 22px;
   max-width: 460px;
   width: 100%;
-  /* Sin max-height que corte: toda la tarjeta se desplaza con el modal-overlay */
-  margin: auto 0;
   padding: 22px 18px;
   position: relative;
   text-align: center;
@@ -417,9 +401,27 @@ body {
   to { transform: scale(1); opacity: 1; }
 }
 
+.letter-day-badge {
+  display: inline-block;
+  background: var(--terracotta);
+  color: var(--cream);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.letter-title {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.8rem, 6vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--terracotta);
+  margin-bottom: 10px;
+}
+
 .letter-photo {
   width: 100%;
-  max-height: 175px;
+  max-height: 170px;
   object-fit: cover;
   border: 3px solid var(--terracotta);
   border-radius: 12px;
@@ -506,7 +508,6 @@ body {
   }
 }
 
-/* Celulares angostos (360px - 390px) */
 @media (max-width: 390px) {
   .house-wrapper {
     width: 240px;
