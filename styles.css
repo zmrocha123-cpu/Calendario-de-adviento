@@ -1,0 +1,463 @@
+:root {
+  --bg-blue: #d4e8f2;
+  --bg-blue-dark: #bdd9e8;
+  --terracotta: #d96b52;
+  --terracotta-dark: #b84e37;
+  --cream: #fffcf7;
+  --cream-shadow: #f2ebe1;
+  --gold-star: #e6a15c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Patrick Hand', cursive;
+  background-color: var(--bg-blue);
+  /* Textura sutil de papel acuarela */
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 0),
+    radial-gradient(rgba(180, 210, 228, 0.4) 1px, transparent 0);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+  color: var(--terracotta-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* Estrellitas decorativas flotantes */
+.star {
+  position: fixed;
+  color: var(--terracotta);
+  opacity: 0.45;
+  font-size: 1.4rem;
+  pointer-events: none;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.35; }
+  50% { transform: scale(1.2) rotate(10deg); opacity: 0.75; }
+}
+
+/* ================= VISTA 1: LA CASITA CERRADA ================= */
+#cover-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.house-wrapper {
+  position: relative;
+  width: 310px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.house-wrapper:hover {
+  transform: translateY(-5px) rotate(-1deg);
+}
+
+/* Techo de la casita */
+.roof {
+  width: 0;
+  height: 0;
+  border-left: 155px solid transparent;
+  border-right: 155px solid transparent;
+  border-bottom: 125px solid var(--terracotta);
+  position: relative;
+  margin: 0 auto;
+}
+
+.roof::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -146px;
+  border-left: 146px solid transparent;
+  border-right: 146px solid transparent;
+  border-bottom: 115px solid var(--cream);
+}
+
+.house-title {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  font-family: 'Caveat', cursive;
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  white-space: nowrap;
+}
+
+/* Etiqueta colgante */
+.gift-tag {
+  position: absolute;
+  top: 85px;
+  right: -28px;
+  background: var(--cream);
+  border: 2.5px solid var(--terracotta);
+  border-radius: 8px 8px 14px 14px;
+  padding: 8px 10px;
+  transform: rotate(22deg);
+  z-index: 10;
+  box-shadow: 3px 3px 0 rgba(217, 107, 82, 0.25);
+  font-size: 0.85rem;
+  line-height: 1.1;
+}
+
+.gift-tag::before {
+  content: "○";
+  display: block;
+  font-size: 0.7rem;
+  margin-bottom: 2px;
+}
+
+/* Cuerpo de la casita con cinta Gingham */
+.house-body {
+  width: 280px;
+  height: 250px;
+  background: var(--cream);
+  border: 3.5px solid var(--terracotta);
+  border-top: none;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 10px 0 var(--cream-shadow), 0 13px 0 var(--terracotta);
+}
+
+/* Línea central de las puertas */
+.house-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2.5px;
+  background: var(--terracotta);
+  opacity: 0.5;
+}
+
+/* Cinta de cuadros rojos (Gingham) */
+.ribbon-horizontal {
+  position: absolute;
+  top: 42%;
+  left: -4px;
+  right: -4px;
+  height: 26px;
+  background-color: rgba(217, 107, 82, 0.25);
+  background-image: 
+    linear-gradient(90deg, rgba(217, 107, 82, 0.45) 50%, transparent 50%),
+    linear-gradient(rgba(217, 107, 82, 0.45) 50%, transparent 50%);
+  background-size: 16px 16px;
+  border-top: 2px solid var(--terracotta);
+  border-bottom: 2px solid var(--terracotta);
+  z-index: 3;
+}
+
+/* Moño central */
+.bow {
+  position: relative;
+  z-index: 4;
+  font-size: 3.5rem;
+  color: var(--terracotta);
+  text-shadow: 2px 2px 0 var(--cream);
+  user-select: none;
+  transition: transform 0.3s ease;
+}
+
+.house-wrapper:hover .bow {
+  transform: scale(1.12);
+}
+
+.open-btn {
+  margin-top: 32px;
+  background: var(--terracotta);
+  color: var(--cream);
+  border: none;
+  padding: 12px 28px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.35rem;
+  border-radius: 25px 18px 22px 20px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--terracotta-dark);
+  transition: all 0.2s ease;
+}
+
+.open-btn:hover {
+  transform: translateY(-2px);
+  background: var(--terracotta-dark);
+}
+
+/* ================= VISTA 2: INTERIOR (25 VENTANITAS) ================= */
+#calendar-view {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 820px;
+  animation: fadeIn 0.7s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calendar-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.calendar-header h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 2.8rem;
+  color: var(--terracotta);
+}
+
+.calendar-header p {
+  font-size: 1.2rem;
+  color: var(--terracotta-dark);
+}
+
+/* Estructura interior de la casa abierta */
+.open-house-container {
+  background: var(--cream);
+  border: 4px solid var(--terracotta);
+  border-radius: 24px 24px 14px 14px;
+  padding: 25px 20px;
+  width: 100%;
+  box-shadow: 0 12px 0 rgba(217, 107, 82, 0.2);
+  position: relative;
+}
+
+.windows-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 650px) {
+  .windows-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Diseño de cada ventanita dibujada a mano */
+.window-box {
+  aspect-ratio: 1 / 1.15;
+  background: #fff9f2;
+  border: 2.5px solid var(--terracotta);
+  border-radius: 10px 14px 8px 12px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+
+/* Ventanas impares con arco arriba */
+.window-box:nth-child(odd) {
+  border-radius: 45% 45% 8px 8px / 28% 28% 8px 8px;
+}
+
+/* Cruz de la ventana */
+.window-box::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: rgba(217, 107, 82, 0.35);
+  top: 52%;
+}
+
+.window-box::after {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 2px;
+  background: rgba(217, 107, 82, 0.35);
+  left: 50%;
+}
+
+.window-box:hover {
+  transform: scale(1.05) rotate(1.5deg);
+  background: #ffefe6;
+  box-shadow: 3px 4px 0 rgba(217, 107, 82, 0.25);
+}
+
+.window-number {
+  font-family: 'Caveat', cursive;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  background: var(--cream);
+  padding: 0 8px;
+  border-radius: 50%;
+  z-index: 2;
+  border: 1.5px solid var(--terracotta);
+}
+
+.window-deco {
+  font-size: 0.95rem;
+  margin-top: 4px;
+  z-index: 2;
+}
+
+/* Estado cuando ya fue abierto */
+.window-box.opened {
+  background: #fce4dc;
+  border-style: dashed;
+}
+
+.window-box.opened .window-number {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+.back-btn {
+  margin-top: 18px;
+  background: transparent;
+  border: 2px solid var(--terracotta);
+  color: var(--terracotta);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+/* ================= MODAL (CARTA ROMÁNTICA) ================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(92, 54, 44, 0.45);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.letter-card {
+  background: var(--cream);
+  border: 3.5px solid var(--terracotta);
+  border-radius: 18px 24px 16px 22px;
+  max-width: 460px;
+  width: 100%;
+  padding: 28px 24px;
+  position: relative;
+  text-align: center;
+  box-shadow: 8px 10px 0 rgba(217, 107, 82, 0.3);
+  animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.letter-day-badge {
+  display: inline-block;
+  background: var(--terracotta);
+  color: var(--cream);
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.letter-title {
+  font-family: 'Caveat', cursive;
+  font-size: 2.2rem;
+  color: var(--terracotta);
+  margin-bottom: 12px;
+}
+
+.letter-photo {
+  width: 100%;
+  max-height: 230px;
+  object-fit: cover;
+  border: 3px solid var(--terracotta);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  display: none;
+}
+
+.letter-text {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: #5c362c;
+  margin-bottom: 18px;
+  white-space: pre-line;
+}
+
+.coupon-box {
+  background: #fff3eb;
+  border: 2px dashed var(--terracotta);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 1.1rem;
+  color: var(--terracotta-dark);
+}
+
+.close-modal-btn {
+  background: var(--terracotta);
+  color: var(--cream);
+  border: none;
+  padding: 10px 26px;
+  border-radius: 20px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.song-link {
+  display: none;
+  margin-bottom: 16px;
+  padding: 8px 18px;
+  background: #fff9f2;
+  color: var(--terracotta-dark);
+  border: 2px solid var(--terracotta);
+  border-radius: 18px;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+}
+
+.song-link:hover {
+  background: var(--terracotta);
+  color: var(--cream);
+}
