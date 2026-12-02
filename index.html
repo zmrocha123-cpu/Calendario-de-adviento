@@ -60,14 +60,14 @@
   <!-- ================= MODAL DONDE SE LEE CADA DÍA ================= -->
   <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
     <div class="letter-card" onclick="event.stopPropagation()">
-  <div class="letter-day-badge" id="modal-day">Día 1 de Diciembre</div>
-  <h2 class="letter-title" id="modal-title">Título del día</h2>
-  <img id="modal-img" class="letter-photo" src="" alt="Recuerdo juntos" />
-  <p class="letter-text" id="modal-text">Mensaje romántico...</p>
-  <div class="coupon-box" id="modal-extra">🎁 Sorpresa del día</div>
+      <div class="letter-day-badge" id="modal-day">Día 1 de Diciembre</div>
+      <h2 class="letter-title" id="modal-title">Título del día</h2>
+      <img id="modal-img" class="letter-photo" src="" alt="Recuerdo juntos" />
+      <p class="letter-text" id="modal-text">Mensaje romántico...</p>
+      <div class="coupon-box" id="modal-extra">🎁 Sorpresa del día</div>
       <div id="modal-songs" class="songs-list"></div>
       <button class="close-modal-btn" onclick="forceCloseModal()">Guardar en mi corazón ♥</button>
-</div>
+    </div>
   </div>
 
   <script>
@@ -364,33 +364,31 @@
       }
 
       const songsContainer = document.getElementById("modal-songs");
-      songsContainer.innerHTML = "";
+      if (songsContainer) {
+        let lista = [];
+        if (Array.isArray(item.canciones)) {
+          lista = item.canciones;
+        } else if (item.cancion) {
+          lista = [item.cancion];
+        }
 
-      // Soporta tanto `canciones: ["url1", "url2"]` como `cancion: "url1"`
-      let listaCanciones = [];
-      if (Array.isArray(item.canciones)) {
-        listaCanciones = item.canciones;
-      } else if (item.cancion && item.cancion.trim() !== "") {
-        listaCanciones = [item.cancion];
-      }
+        const validas = lista.filter(link => typeof link === "string" && link.trim() !== "");
 
-      const cancionesValidas = listaCanciones.filter((u) => u && u.trim() !== "");
-
-      if (cancionesValidas.length > 0) {
-        songsContainer.style.display = "flex";
-        cancionesValidas.forEach((url, index) => {
-          const link = document.createElement("a");
-          link.className = "song-link";
-          link.href = url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = cancionesValidas.length > 1
-            ? `🎵 Escuchar canción ${index + 1}`
-            : "🎵 Escuchar canción del día";
-          songsContainer.appendChild(link);
-        });
-      } else {
-        songsContainer.style.display = "none";
+        if (validas.length > 0) {
+          songsContainer.innerHTML = validas
+            .map((url, i) => `
+              <a class="song-link" href="${url.trim()}" target="_blank" rel="noopener noreferrer" style="display:block; margin: 8px auto;">
+                🎵 Escuchar canción ${validas.length > 1 ? i + 1 : "del día"}
+              </a>
+            `)
+            .join("");
+          songsContainer.style.display = "flex";
+          songsContainer.style.flexDirection = "column";
+          songsContainer.style.alignItems = "center";
+        } else {
+          songsContainer.innerHTML = "";
+          songsContainer.style.display = "none";
+        }
       }
 
       document.getElementById("modal-overlay").classList.add("active");
