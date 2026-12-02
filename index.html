@@ -65,10 +65,8 @@
   <img id="modal-img" class="letter-photo" src="" alt="Recuerdo juntos" />
   <p class="letter-text" id="modal-text">Mensaje romántico...</p>
   <div class="coupon-box" id="modal-extra">🎁 Sorpresa del día</div>
-  <a id="modal-song" class="song-link" href="" target="_blank" rel="noopener noreferrer">
-    🎵 Escuchar canción del día
-  </a>
-  <button class="close-modal-btn" onclick="forceCloseModal()">Guardar en mi corazón ♥</button>
+      <div id="modal-songs" class="songs-list"></div>
+      <button class="close-modal-btn" onclick="forceCloseModal()">Guardar en mi corazón ♥</button>
 </div>
   </div>
 
@@ -105,8 +103,8 @@
         mensaje: "Cada vez que escucho esta canción(es) me acuerdo de ti y de nosotros y puedo confesar que aveces cuando estamos mal la escucho y se que todo estara bien con nostros(espero te sirva)",
         sorpresa: "🎧 Misión de hoy: Escuchar juntos nuestra canción favorita (o nos dedicamos una nueva).",
         foto: "fotos/dia2.png", 
-        cancion: "https://open.spotify.com/intl-es/track/4yBiZFLXn0n9AUJ5sWO88k?si=5a6b4f155daf46c1",
-        cancion: "https://open.spotify.com/intl-es/track/0DudhCXBHYWE8X5GKcnawP?si=efdbaacae0714c57"
+        canciones:[ "https://open.spotify.com/intl-es/track/4yBiZFLXn0n9AUJ5sWO88k?si=5a6b4f155daf46c1",
+         "https://open.spotify.com/intl-es/track/0DudhCXBHYWE8X5GKcnawP?si=efdbaacae0714c57"]
       },
       {
         dia: 3,
@@ -350,35 +348,57 @@
     }
 
     function openDayModal(item) {
-  document.getElementById("modal-day").textContent = `Día ${item.dia} de Diciembre`;
-  document.getElementById("modal-title").textContent = item.titulo;
-  document.getElementById("modal-text").textContent = item.mensaje;
-  document.getElementById("modal-extra").textContent = item.sorpresa;
+      document.getElementById("modal-day").textContent = `Día ${item.dia} de Diciembre`;
+      document.getElementById("modal-title").textContent = item.titulo;
+      document.getElementById("modal-text").textContent = item.mensaje;
+      document.getElementById("modal-extra").textContent = item.sorpresa;
 
-  const imgEl = document.getElementById("modal-img");
-  if (item.foto && item.foto.trim() !== "") {
-    imgEl.src = item.foto;
-    imgEl.style.display = "block";
-  } else {
-    imgEl.style.display = "none";
-  }
+      const imgEl = document.getElementById("modal-img");
+      if (item.foto && item.foto.trim() !== "") {
+        imgEl.src = item.foto;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.style.display = "none";
+      }
 
-  const songEl = document.getElementById("modal-song");
-  if (item.cancion && item.cancion.trim() !== "") {
-    songEl.href = item.cancion;
-    songEl.style.display = "inline-block";
-  } else {
-    songEl.style.display = "none";
-  }
+      const songsContainer = document.getElementById("modal-songs");
+      songsContainer.innerHTML = "";
 
-  document.getElementById("modal-overlay").classList.add("active");
+      // Soporta tanto `canciones: ["url1", "url2"]` como `cancion: "url1"`
+      let listaCanciones = [];
+      if (Array.isArray(item.canciones)) {
+        listaCanciones = item.canciones;
+      } else if (item.cancion && item.cancion.trim() !== "") {
+        listaCanciones = [item.cancion];
+      }
 
-  if (!openedDays.includes(item.dia)) {
-    openedDays.push(item.dia);
-    localStorage.setItem("adviento_abiertos", JSON.stringify(openedDays));
-    renderWindows();
-  }
-}
+      const cancionesValidas = listaCanciones.filter((u) => u && u.trim() !== "");
+
+      if (cancionesValidas.length > 0) {
+        songsContainer.style.display = "flex";
+        cancionesValidas.forEach((url, index) => {
+          const link = document.createElement("a");
+          link.className = "song-link";
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = cancionesValidas.length > 1
+            ? `🎵 Escuchar canción ${index + 1}`
+            : "🎵 Escuchar canción del día";
+          songsContainer.appendChild(link);
+        });
+      } else {
+        songsContainer.style.display = "none";
+      }
+
+      document.getElementById("modal-overlay").classList.add("active");
+
+      if (!openedDays.includes(item.dia)) {
+        openedDays.push(item.dia);
+        localStorage.setItem("adviento_abiertos", JSON.stringify(openedDays));
+        renderWindows();
+      }
+    }
 
     function closeModal(e) {
       if (e.target.id === "modal-overlay") {
